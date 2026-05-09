@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezvi Construction — Building Dreams, Delivering Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'inter': ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 50%, rgba(234,88,12,0.3) 100%);
+        }
+        
+        .stat-counter {
+            background: linear-gradient(135deg, #EA580C 0%, #DC2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-up { animation: slideUp 0.8s ease-out forwards; }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .fade-left { animation: fadeInLeft 0.8s ease-out forwards; }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .fade-right { animation: fadeInRight 0.8s ease-out forwards; }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .live-badge {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse { 50% { opacity: 0.6; } }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #EA580C;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .toast {
+            animation: toastIn 0.4s ease-out forwards;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-out {
+            animation: toastOut 0.4s ease-in forwards;
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(20px); }
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-neutral-900">
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-0 group -ml-1">
+                    <img src="C:\Users\viyas\OneDrive\Documents\New folder\Asset\log-removebg-preview.png" alt="Rezvi Construction" class="h-14 w-auto">
+                    <div class="-ml-0.5">
+                        <span class="text-lg font-bold tracking-tight text-white nav-logo-text">Rezvi</span>
+                        <span class="text-lg font-light tracking-tight text-orange-400 nav-logo-text">Construction</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link relative text-sm font-medium text-white/90 hover:text-white transition-colors nav-text-link">Home</a>
+                    <a href="#about" class="nav-link relative text-sm font-medium text-white/90 hover:text-white transition-colors nav-text-link">About Us</a>
+                    <a href="#completed-projects" class="nav-link relative text-sm font-medium text-white/90 hover:text-white transition-colors nav-text-link">Projects</a>
+                    <a href="#gallery" class="nav-link relative text-sm font-medium text-white/90 hover:text-white transition-colors nav-text-link">Gallery</a>
+                    <a href="#contact" class="nav-link relative text-sm font-medium text-white/90 hover:text-white transition-colors nav-text-link">Contact Us</a>
+                    <a href="#contact" class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2.5 rounded-full text-sm font-medium transition-colors shadow-lg shadow-orange-600/30">
+                        Get Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center text-white">
+                    <span class="iconify text-2xl" data-icon="lucide:menu" id="menuIcon"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white z-[60] shadow-2xl">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-10">
+                <a href="#home" class="flex items-center gap-2">
+                    <img src="C:\Users\viyas\OneDrive\Documents\New folder\Asset\log-removebg-preview.png" alt="Rezvi Construction" class="h-10 w-auto">
+                    <div>
+                        <span class="text-base font-bold text-neutral-900">Rezvi</span>
+                        <span class="text-base font-light text-orange-600">Construction</span>
+                    </div>
+                </a>
+                <button id="closeMobileMenu" class="w-10 h-10 flex items-center justify-center text-neutral-500 hover:text-neutral-900">
+                    <span class="iconify text-2xl" data-icon="lucide:x"></span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-1">
+                <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-600 font-medium transition-colors">Home</a>
+                <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-600 font-medium transition-colors">About Us</a>
+                <a href="#completed-projects" class="mobile-nav-link px-4 py-3 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-600 font-medium transition-colors">Projects</a>
+                <a href="#gallery" class="mobile-nav-link px-4 py-3 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-600 font-medium transition-colors">Gallery</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-neutral-700 hover:bg-orange-50 hover:text-orange-600 font-medium transition-colors">Contact Us</a>
+                <div class="mt-4 px-4">
+                    <a href="#contact" class="block text-center bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-full text-sm font-medium transition-colors">Get Quote</a>
+                </div>
+            </div>
+            <div class="mt-10 pt-8 border-t border-neutral-100">
+                <p class="text-xs text-neutral-400 mb-4">Contact Us</p>
+                <div class="flex flex-col gap-3 text-sm text-neutral-600">
+                    <div class="flex items-center gap-3">
+                        <span class="iconify text-orange-600" data-icon="lucide:phone"></span>
+                        +91 9994334486
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="iconify text-orange-600" data-icon="lucide:mail"></span>
+                        rezviconsttrichy@gmail.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-[55] hidden"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen min-h-[700px] flex items-center overflow-hidden">
+        <img src="C:\Users\viyas\OneDrive\Documents\New folder\Asset\main-page.png" alt="Construction Site" class="absolute inset-0 w-full h-full object-cover">
+        <div class="hero-overlay absolute inset-0"></div>
+        
+        <!-- Decorative elements -->
+        <div class="absolute top-32 right-20 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-orange-600/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8 slide-up">
+                    <span class="w-2 h-2 bg-green-400 rounded-full live-badge"></span>
+                    <span class="text-xs font-medium text-white/90 tracking-wide">Trusted Since 2014 — 12+ Years of Excellence</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight mb-6 slide-up" style="animation-delay: 0.2s">
+                    We Build Your
+                    <span class="text-orange-400"> Dream</span>
+                    Home
+                </h1>
+                
+                <p class="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-xl slide-up" style="animation-delay: 0.4s">
+                    Building dreams into reality since 2014. Trusted real estate builders delivering quality construction, transparent dealings, and timely project completion.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 slide-up" style="animation-delay: 0.6s">
+                    <a href="#completed-projects" class="group bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full text-sm font-semibold transition-all shadow-lg shadow-orange-600/30 hover:shadow-xl hover:shadow-orange-600/40 flex items-center gap-2">
+                        View Our Projects
+                        <span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right"></span>
+                    </a>
+                    <a href="#about" class="group bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full text-sm font-semibold transition-all flex items-center gap-2">
+                        <span class="iconify" data-icon="lucide:play-circle"></span>
+                        Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50">
+            <span class="text-xs tracking-widest uppercase">Scroll</span>
+            <span class="iconify text-lg animate-bounce" data-icon="lucide:chevron-down"></span>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white/10 backdrop-blur-xl border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x divide-white/10">
+                    <div class="text-center px-4">
+                        <p class="text-2xl md:text-3xl font-bold text-white">150<span class="text-orange-400">+</span></p>
+                        <p class="text-xs text-white/50 mt-1 tracking-wide uppercase">Projects Completed</p>
+                    </div>
+                    <div class="text-center px-4">
+                        <p class="text-2xl md:text-3xl font-bold text-white">18<span class="text-orange-400">+</span></p>
+                        <p class="text-xs text-white/50 mt-1 tracking-wide uppercase">Years Experience</p>
+                    </div>
+                    <div class="text-center px-4">
+                        <p class="text-2xl md:text-3xl font-bold text-white">2M<span class="text-orange-400">+</span></p>
+                        <p class="text-xs text-white/50 mt-1 tracking-wide uppercase">Sq.ft Built</p>
+                    </div>
+                    <div class="text-center px-4">
+                        <p class="text-2xl md:text-3xl font-bold text-white">500<span class="text-orange-400">+</span></p>
+                        <p class="text-xs text-white/50 mt-1 tracking-wide uppercase">Happy Families</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="animate-on-scroll relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="C:\Users\viyas\OneDrive\Documents\New folder\Asset\home.png" alt="Our Team" class="w-full h-[500px] object-cover">
+                    </div>
+                    <!-- Experience badge -->
+                    <div class="absolute -bottom-6 -right-6 md:right-8 bg-orange-600 text-white p-6 rounded-2xl shadow-xl float-anim">
+                        <p class="text-4xl font-bold">12+</p>
+                        <p class="text-sm text-orange-100">Years of<br>Excellence</p>
+                    </div>
+                    <!-- Decorative -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-2 border-orange-600/20 rounded-2xl"></div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="animate-on-scroll">
+                    <div class="inline-flex items-center gap-2 bg-orange-50 rounded-full px-4 py-2 mb-6">
+                        <span class="w-1.5 h-1.5 bg-orange-600 rounded-full"></span>
+                        <span class="text-xs font-semibold text-orange-600 tracking-wide uppercase">About Us</span>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-6 leading-tight">
+                        We Build More Than Structures — <span class="text-orange-600">We Build Trust</span>
+                    </h2>
+                    
+                    <p class="text-neutral-600 leading-relaxed mb-6">
+                        Established in 2014, Rezvi Construction has earned a strong reputation as a trusted civil contractor and real estate builder in Srirangam, Trichy. Based in Vasan Nagar, we specialize in delivering high-quality residential and commercial projects with a focus on durability, modern design, and customer satisfaction.
+                    </p>
+
+                    <p class="text-neutral-600 leading-relaxed mb-8">
+                        With over a decade of experience, Rezvi Construction is known for transparent dealings, competitive pricing, timely project delivery, and attention to detail. From individual homes to commercial spaces, every project reflects our commitment to "high-class work at the right price."
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-green-600 text-lg" data-icon="lucide:shield-check"></span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neutral-900">RERA Registered</p>
+                                <p class="text-xs text-neutral-500 mt-0.5">Fully compliant</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-blue-600 text-lg" data-icon="lucide:award"></span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neutral-900">ISO Certified</p>
+                                <p class="text-xs text-neutral-500 mt-0.5">Quality assured</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-purple-600 text-lg" data-icon="lucide:clock"></span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neutral-900">On-Time Delivery</p>
+                                <p class="text-xs text-neutral-500 mt-0.5">98% track record</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-orange-600 text-lg" data-icon="lucide:handshake"></span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neutral-900">Transparent</p>
+                                <p class="text-xs text-neutral-500 mt-0.5">No hidden costs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="group inline-flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white px-8 py-4 rounded-full text-sm font-semibold transition-colors">
+                        Learn More About Us
+                        <span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Strip -->
+    <section class="py-16 bg-neutral-950">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 animate-on-scroll">
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-neutral-800 group-hover:bg-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <span class="iconify text-2xl text-orange-400 group-hover:text-white transition-colors" data-icon="lucide:home"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-sm mb-1">Residential</h3>
+                    <p class="text-neutral-500 text-xs">Apartments & Villas</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-neutral-800 group-hover:bg-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <span class="iconify text-2xl text-orange-400 group-hover:text-white transition-colors" data-icon="lucide:building"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-sm mb-1">Real Estate</h3>
+                    <p class="text-neutral-500 text-xs">Residential & Commercial Projects</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-neutral-800 group-hover:bg-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <span class="iconify text-2xl text-orange-400 group-hover:text-white transition-colors" data-icon="lucide:hammer"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-sm mb-1">Renovation</h3>
+                    <p class="text-neutral-500 text-xs">Remodeling & Repair</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-neutral-800 group-hover:bg-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors">
+                        <span class="iconify text-2xl text-orange-400 group-hover:text-white transition-colors" data-icon="lucide:drafting-compass"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-sm mb-1">Planning</h3>
+                    <p class="text-neutral-500 text-xs">Architecture & Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Completed Projects Section -->
+    <section id="completed-projects" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <div class="inline-flex items-center gap-2 bg-green-50 rounded-full px-4 py-2 mb-6">
+                    <span class="iconify text-green-600 text-sm" data-icon="lucide:check-circle-2"></span>
+                    <span class="text-xs font-semibold text-green-700 tracking-wide uppercase">Delivered With Pride</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
+                    Our Projects
+                </h2>
+                <p class="text-neutral-500 leading-relaxed">
+                    A legacy of successfully delivered projects that stand as testimonials to our quality and commitment.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 animate-on-scroll">
+                <button class="project-filter active bg-neutral-900 text-white px-5 py-2 rounded-full text-xs font-semibold transition-all" data-filter="all">All Projects</button>
+                <button class="project-filter bg-neutral-100 text-neutral-600 hover:bg-neutral-200 px-5 py-2 rounded-full text-xs font-semibold transition-all" data-filter="residential">Residential</button>
+                <button class="project-filter bg-neutral-100 text-neutral-600 hover:bg-neutral-200 px-5 py-2 rounded-full text-xs font-semibold transition-all" data-filter="commercial">Commercial</button>
+                <button class="project-filter bg-neutral-100 text-neutral-600 hover:bg-neutral-200 px-5 py-2 rounded-full text-xs font-semibold transition-all" data-filter="villa">Villas</button>
+            </div>
+
+            <!-- Completed Projects Grid -->
+            <div id="completedGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Completed Project 1 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="residential">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-apartment1/500/350.jpg" alt="Rezvi Residency" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Residency</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Srirangam, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:bed-double"></span> 2/3 BHK</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 32 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Jan 2024</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 2 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="commercial">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-commercial2/500/350.jpg" alt="Rezvi Tower" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Tower</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Thillai Nagar, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:building"></span> Office</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 50 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Mar 2023</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 3 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="villa">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-villa3/500/350.jpg" alt="Rezvi Villa Estate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Villa Estate</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Vasan Nagar, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:home"></span> 4 BHK</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 12 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Sep 2023</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 4 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="residential">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-flats4/500/350.jpg" alt="Rezvi Heights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Heights</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Nachikurichy, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:bed-double"></span> 1/2/3 BHK</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 48 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Jun 2022</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 5 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="villa">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-luxury-villa5/500/350.jpg" alt="Rezvi Green Valley Villas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Green Valley Villas</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Srirangam, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:home"></span> 3/4 BHK</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 8 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Dec 2021</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 6 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="commercial">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-mall6/500/350.jpg" alt="Rezvi Square Mall" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Square Mall</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Main Road, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:store"></span> Retail</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:maximize"></span> 85,000 sq.ft</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Feb 2022</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 7 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="residential">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-apt7/500/350.jpg" alt="Rezvi Flats" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Flats</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Vasan Nagar, Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:bed-double"></span> 2 BHK</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 16 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Aug 2020</p>
+                    </div>
+                </div>
+
+                <!-- Completed Project 8 -->
+                <div class="completed-card bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:shadow-lg transition-all duration-300 group animate-on-scroll" data-category="residential">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/completed-township8/500/350.jpg" alt="Rezvi Township" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Completed</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-neutral-900 mb-1">Rezvi Township</h3>
+                        <p class="text-xs text-neutral-400 mb-3 flex items-center gap-1"><span class="iconify" data-icon="lucide:map-pin"></span> Trichy</p>
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:bed-double"></span> 1/2/3 BHK</span>
+                            <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:layers"></span> 120 Units</span>
+                        </div>
+                        <p class="text-xs text-green-600 font-semibold mt-3">Delivered: Nov 2019</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Gallery Grid -->
+<div class="max-w-6xl mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[160px] md:auto-rows-[240px] gap-4 animate-on-scroll">
+
+        <!-- Construction -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer col-span-2 row-span-2 group h-full">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" alt="Construction" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-6 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold">Construction</p>
+                    <p class="text-white/60 text-sm">Residential & Commercial</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Estate -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" alt="Real Estate" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Real Estate</p>
+                    <p class="text-white/60 text-xs">Premium Properties</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interiors -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" alt="Interiors" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Interiors</p>
+                    <p class="text-white/60 text-xs">Modern Living Spaces</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approvals -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop" alt="Approvals" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Approvals</p>
+                    <p class="text-white/60 text-xs">Plan & Legal Support</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Renovation -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=800&auto=format&fit=crop" alt="Renovation" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Renovation</p>
+                    <p class="text-white/60 text-xs">Home Transformation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plan Service -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800&auto=format&fit=crop" alt="Plan Service" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Plan Service</p>
+                    <p class="text-white/60 text-xs">2D & 3D Designs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site Work -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800&auto=format&fit=crop" alt="Site Work" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Site Work</p>
+                    <p class="text-white/60 text-xs">Ongoing Construction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Villa Design -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Villa Design" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Villa Design</p>
+                    <p class="text-white/60 text-xs">Luxury Living</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architectural Planning -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group h-full">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=800&auto=format&fit=crop" alt="Architectural Planning" class="gallery-img w-full h-full object-cover transition-transform duration-500">
+            <div class="gallery-overlay absolute inset-0 bg-black/50 flex items-end p-4 opacity-0 transition-opacity duration-300">
+                <div>
+                    <p class="text-white font-semibold text-sm">Architectural Planning</p>
+                    <p class="text-white/60 text-xs">Smart Space Design</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+   <!-- Testimonials -->
+<section class="py-24 bg-stone-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+            <div class="inline-flex items-center gap-2 bg-orange-50 rounded-full px-4 py-2 mb-6">
+                <span class="iconify text-orange-600 text-sm" data-icon="lucide:message-square-quote"></span>
+                <span class="text-xs font-semibold text-orange-600 tracking-wide uppercase">Testimonials</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
+                What Our Clients Say
+            </h2>
+            <p class="text-neutral-500 leading-relaxed">
+                Real words from real clients who trusted us with their dream projects.
+            </p>
+
+            <!-- Overall Rating Badge -->
+            <div class="inline-flex items-center gap-3 mt-6 bg-white px-6 py-3 rounded-full shadow-sm border border-neutral-100">
+                <div class="flex gap-0.5">
+                    <span class="iconify text-orange-500 text-lg" data-icon="mdi:star"></span>
+                    <span class="iconify text-orange-500 text-lg" data-icon="mdi:star"></span>
+                    <span class="iconify text-orange-500 text-lg" data-icon="mdi:star"></span>
+                    <span class="iconify text-orange-500 text-lg" data-icon="mdi:star"></span>
+                    <span class="iconify text-orange-500 text-lg" data-icon="mdi:star"></span>
+                </div>
+                <span class="text-lg font-bold text-neutral-900">5.0</span>
+                <span class="text-sm text-neutral-400">/5</span>
+                <span class="w-px h-5 bg-neutral-200"></span>
+                <span class="text-sm text-neutral-500">Based on Google Reviews</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 animate-on-scroll">
+            <!-- Review 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-neutral-100 hover:shadow-lg transition-shadow">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="flex gap-0.5">
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                    </div>
+                    <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">5.0</span>
+                    <div class="ml-auto">
+                        <span class="iconify text-neutral-300 text-lg" data-icon="mdi:google"></span>
+                    </div>
+                </div>
+                <p class="text-neutral-600 text-sm leading-relaxed mb-6">"REZVI Constructions delivers high-quality projects with excellent attention to detail and innovative visualisation, ensuring customer satisfaction and value for money."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                        <span class="text-orange-600 font-bold text-sm">SK</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-neutral-900">Shibu Kumar</p>
+                        <p class="text-xs text-neutral-400">Google Review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-neutral-100 hover:shadow-lg transition-shadow">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="flex gap-0.5">
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                    </div>
+                    <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">5.0</span>
+                    <div class="ml-auto">
+                        <span class="iconify text-neutral-300 text-lg" data-icon="mdi:google"></span>
+                    </div>
+                </div>
+                <p class="text-neutral-600 text-sm leading-relaxed mb-6">"Had a great experience with REZVI CONSTRUCTION. They delivered quality work, maintained clear communication, and completed the project on time. Highly recommended for residential construction projects."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-blue-600 font-bold text-sm">MB</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-neutral-900">Muhammed Bahauddeen</p>
+                        <p class="text-xs text-neutral-400">Google Review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-neutral-100 hover:shadow-lg transition-shadow">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="flex gap-0.5">
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-orange-500" data-icon="mdi:star"></span>
+                    </div>
+                    <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">5.0</span>
+                    <div class="ml-auto">
+                        <span class="iconify text-neutral-300 text-lg" data-icon="mdi:google"></span>
+                    </div>
+                </div>
+                <p class="text-neutral-600 text-sm leading-relaxed mb-6">"Low cost, good service. My dream house built by Rezvi Construction. Thanks Rezvi Construction!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-green-600 font-bold text-sm">RB</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-neutral-900">Rahila Banu</p>
+                        <p class="text-xs text-neutral-400">Google Review</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <div class="inline-flex items-center gap-2 bg-orange-50 rounded-full px-4 py-2 mb-6">
+                    <span class="iconify text-orange-600 text-sm" data-icon="lucide:phone"></span>
+                    <span class="text-xs font-semibold text-orange-600 tracking-wide uppercase">Get In Touch</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
+                    Contact Us
+                </h2>
+                <p class="text-neutral-500 leading-relaxed">
+                    Have a question or want to discuss your dream project? Reach out to us — we'd love to hear from you.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-12">
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 animate-on-scroll">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-5 bg-stone-50 rounded-2xl hover:bg-orange-50 transition-colors group">
+                            <div class="w-12 h-12 bg-white group-hover:bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm transition-colors">
+                                <span class="iconify text-orange-600 group-hover:text-white text-xl transition-colors" data-icon="lucide:map-pin"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-neutral-900 text-sm mb-1">Office Address</h3>
+                                <p class="text-neutral-500 text-sm leading-relaxed">10th Cross, Vasan Nagar,<br>Trichy, Nachikurichy,<br>Tamil Nadu 620 102, India</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 bg-stone-50 rounded-2xl hover:bg-orange-50 transition-colors group">
+                            <div class="w-12 h-12 bg-white group-hover:bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm transition-colors">
+                                <span class="iconify text-orange-600 group-hover:text-white text-xl transition-colors" data-icon="lucide:phone"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-neutral-900 text-sm mb-1">Phone</h3>
+                                <p class="text-neutral-500 text-sm">+91 9994334486</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 bg-stone-50 rounded-2xl hover:bg-orange-50 transition-colors group">
+                            <div class="w-12 h-12 bg-white group-hover:bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm transition-colors">
+                                <span class="iconify text-orange-600 group-hover:text-white text-xl transition-colors" data-icon="lucide:mail"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-neutral-900 text-sm mb-1">Email</h3>
+                                <p class="text-neutral-500 text-sm">rezviconsttrichy@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-5 bg-stone-50 rounded-2xl hover:bg-orange-50 transition-colors group">
+                            <div class="w-12 h-12 bg-white group-hover:bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm transition-colors">
+                                <span class="iconify text-orange-600 group-hover:text-white text-xl transition-colors" data-icon="lucide:clock"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-neutral-900 text-sm mb-1">Working Hours</h3>
+                                <p class="text-neutral-500 text-sm">Mon - Sat: 9:00 AM - 8:30 PM</p>
+                                <p class="text-neutral-500 text-sm">Sunday: By Appointment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="mt-8 flex gap-3">
+                        <a href="https://www.facebook.com/truchirappalli/" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-blue-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:facebook"></span>
+                        </a>
+                        <a href="https://www.instagram.com/rezvi_construction" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-pink-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="https://www.youtube.com/@%E0%AE%A8%E0%AE%AE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%A9%E0%AE%B5%E0%AF%80%E0%AE%9F%E0%AF%81_%E0%AE%A8%E0%AE%AE%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AE%A9%E0%AF%88" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-red-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:youtube"></span>
+                        </a>
+                        <a href="https://wa.me/919994334486" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-green-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:whatsapp"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 animate-on-scroll">
+                    <form id="contactForm" action="https://formspree.io/f/xvzlbgnb" method="POST" class="bg-stone-50 rounded-2xl p-8 md:p-10">
+                        <input type="hidden" name="_subject" value="New Enquiry - Rezvi Construction Website">
+                        <input type="hidden" name="_captcha" value="false">
+                        
+                        <h3 class="text-xl font-bold text-neutral-900 mb-6">Send Us a Message</h3>
+                        <div class="grid md:grid-cols-2 gap-5 mb-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-700 mb-2 uppercase tracking-wide">Full Name *</label>
+                                <input type="text" name="name" id="contactName" required placeholder="Your full name"
+                                    class="w-full bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-700 mb-2 uppercase tracking-wide">Phone Number *</label>
+                                <input type="tel" name="phone" id="contactPhone" required placeholder="+91 XXXXX XXXXX"
+                                    class="w-full bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-5 mb-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-700 mb-2 uppercase tracking-wide">Email Address</label>
+                                <input type="email" name="email" id="contactEmail" placeholder="your@email.com"
+                                    class="w-full bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-700 mb-2 uppercase tracking-wide">Interested In</label>
+                                <select name="interest" id="contactInterest"
+                                    class="w-full bg-white border border-neutral-200 text-neutral-900 px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent transition-all">
+                                    <option value="">Select type</option>
+                                    <option>Residential Apartment</option>
+                                    <option>Commercial Space</option>
+                                    <option>Villa</option>
+                                    <option>Renovation</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-xs font-semibold text-neutral-700 mb-2 uppercase tracking-wide">Budget Range</label>
+                            <select name="budget" id="contactBudget"
+                                class="w-full bg-white border border-neutral-200 text-neutral-900 px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent transition-all">
+                                <option value="">Select budget</option>
+                                <option>Below 50 Lakhs</option>
+                                <option>50 Lakhs - 1 Crore</option>
+                                <option>1 Crore - 2 Crore</option>
+                                <option>2 Crore - 5 Crore</option>
+                                <option>Above 5 Crore</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-xs font-semibold text-neutral-700 mb-2 uppercase tracking-wide">Message *</label>
+                            <textarea name="message" id="contactMessage" rows="4" required placeholder="Tell us about your requirements..."
+                                class="w-full bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 px-4 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full md:w-auto bg-orange-600 hover:bg-orange-700 text-white px-10 py-4 rounded-full text-sm font-semibold transition-colors shadow-lg shadow-orange-600/30 flex items-center justify-center gap-2">
+                            <span class="iconify" data-icon="lucide:send"></span>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="mt-16 rounded-2xl overflow-hidden shadow-lg animate-on-scroll">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.032312836938!2d78.64618447355235!3d10.808837058598115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa5f0dcc3d2ea3%3A0xc3e16b56d8aa42df!2sREZVI%20CONSTRUCTIONS!5e0!3m2!1sen!2sin!4v1778151927957!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="py-20 bg-gradient-to-r from-orange-600 to-red-600 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 border border-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 border border-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+            <div class="absolute top-1/2 left-1/2 w-48 h-48 border border-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10 animate-on-scroll">
+            <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">Ready to Build Your Dream Home?</h2>
+            <p class="text-white/80 text-lg mb-8 max-w-xl mx-auto">Schedule a free site visit or call us today. We are ready to turn your vision into reality.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="tel:+919994334486" class="group bg-white text-orange-600 hover:bg-neutral-100 px-8 py-4 rounded-full text-sm font-bold transition-colors flex items-center gap-2 shadow-xl">
+                    <span class="iconify" data-icon="lucide:phone"></span>
+                    Call Now: +91 9994334486
+                </a>
+                <a href="#contact" class="group bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-full text-sm font-bold transition-colors flex items-center gap-2">
+                    <span class="iconify" data-icon="lucide:calendar"></span>
+                    Book Free Site Visit
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
+                <!-- Company -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center gap-1.5 mb-6">
+                        <img src="C:\Users\viyas\OneDrive\Documents\New folder\Asset\log-removebg-preview.png" alt="Rezvi Construction" class="h-10 w-auto">
+                        <div>
+                            <span class="text-base font-bold text-white">Rezvi</span>
+                            <span class="text-base font-light text-orange-400">Construction</span>
+                        </div>
+                    </div>
+                    <p class="text-neutral-500 text-sm leading-relaxed mb-6">Building dreams into reality since 2014. Trusted real estate builders delivering quality construction, transparent dealings, and timely project completion.</p>
+                    <div class="mt-8 flex gap-3">
+                        <a href="https://www.facebook.com/truchirappalli/" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-blue-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:facebook"></span>
+                        </a>
+                        <a href="https://www.instagram.com/rezvi_construction" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-pink-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="https://www.youtube.com/@%E0%AE%A8%E0%AE%AE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%A9%E0%AE%B5%E0%AF%80%E0%AE%9F%E0%AF%81_%E0%AE%A8%E0%AE%AE%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AE%A9%E0%AF%88" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-red-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:youtube"></span>
+                        </a>
+                        <a href="https://wa.me/919994334486" target="_blank" class="w-10 h-10 bg-neutral-100 hover:bg-green-600 rounded-xl flex items-center justify-center transition-colors group">
+                            <span class="iconify text-neutral-500 group-hover:text-white transition-colors" data-icon="mdi:whatsapp"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-semibold text-sm mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">About Us</a></li>
+                        <li><a href="#completed-projects" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Projects</a></li>
+                        <li><a href="#gallery" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Gallery</a></li>
+                        <li><a href="#contact" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Projects -->
+                <div>
+                    <h3 class="text-white font-semibold text-sm mb-6">Our Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Construction</a></li>
+                        <li><a href="#" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Real Estate</a></li>
+                        <li><a href="#" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Interiors</a></li>
+                        <li><a href="#" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Approvals</a></li>
+                        <li><a href="#" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Renovation</a></li>
+                        <li><a href="#" class="text-neutral-500 hover:text-orange-400 text-sm transition-colors">Plan Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-white font-semibold text-sm mb-6">Contact Info</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="iconify text-orange-500 mt-0.5 flex-shrink-0" data-icon="lucide:map-pin"></span>
+                            <span class="text-neutral-500 text-sm">10th Cross, Vasan Nagar, Trichy, Nachikurichy Tamil Nadu 620 102 India</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="iconify text-orange-500 flex-shrink-0" data-icon="lucide:phone"></span>
+                            <span class="text-neutral-500 text-sm">+91 9994334486</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="iconify text-orange-500 flex-shrink-0" data-icon="lucide:mail"></span>
+                            <span class="text-neutral-500 text-sm">rezviconsttrichy@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="iconify text-orange-500 flex-shrink-0" data-icon="lucide:clock"></span>
+                            <span class="text-neutral-500 text-sm">Mon-Sat: 9AM - 8:30PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="flex flex-wrap justify-center gap-8 py-8 border-b border-neutral-800">
+                <div class="flex items-center gap-2 text-neutral-600">
+                    <span class="iconify text-lg" data-icon="lucide:shield-check"></span>
+                    <span class="text-xs font-medium">RERA Approved</span>
+                </div>
+                <div class="flex items-center gap-2 text-neutral-600">
+                    <span class="iconify text-lg" data-icon="lucide:award"></span>
+                    <span class="text-xs font-medium">ISO 9001:2015</span>
+                </div>
+                <div class="flex items-center gap-2 text-neutral-600">
+                    <span class="iconify text-lg" data-icon="lucide:badge-check"></span>
+                    <span class="text-xs font-medium">IGBC Certified</span>
+                </div>
+                <div class="flex items-center gap-2 text-neutral-600">
+                    <span class="iconify text-lg" data-icon="lucide:landmark"></span>
+                    <span class="text-xs font-medium">SBI Approved</span>
+                </div>
+                <div class="flex items-center gap-2 text-neutral-600">
+                    <span class="iconify text-lg" data-icon="lucide:banknote"></span>
+                    <span class="text-xs font-medium">All Banks Loan Available</span>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 gap-4">
+                <p class="text-neutral-600 text-xs">© 2026 Rezvi Construction. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-neutral-600 hover:text-neutral-400 text-xs transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-neutral-600 hover:text-neutral-400 text-xs transition-colors">Terms & Conditions</a>
+                    <a href="#" class="text-neutral-600 hover:text-neutral-400 text-xs transition-colors">RERA Details</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 left-6 w-12 h-12 bg-orange-600 hover:bg-orange-700 text-white rounded-full shadow-lg shadow-orange-600/30 flex items-center justify-center transition-all opacity-0 translate-y-4 pointer-events-none z-50">
+        <span class="iconify text-xl" data-icon="lucide:chevron-up"></span>
+    </button>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919994334486" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg shadow-green-500/30 flex items-center justify-center transition-all hover:scale-110 float-anim" id="whatsappBtn">
+        <span class="iconify text-3xl" data-icon="lucide:message-circle"></span>
+    </a>
+
+    <script>
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        const navTextLinks = document.querySelectorAll('.nav-text-link');
+        const navLogoText = document.querySelectorAll('.nav-logo-text');
+        
+        function updateNavbar() {
+            const scrolled = window.scrollY > 80;
+            if (scrolled) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+                navTextLinks.forEach(link => {
+                    link.classList.remove('text-white/90');
+                    link.classList.add('text-neutral-600');
+                    link.onmouseenter = () => link.classList.replace('text-neutral-600', 'text-orange-600');
+                    link.onmouseleave = () => link.classList.replace('text-orange-600', 'text-neutral-600');
+                });
+                navLogoText.forEach(t => {
+                    t.classList.remove('text-white', 'text-orange-400');
+                    t.classList.add('text-neutral-900', 'text-orange-600');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md');
+                navbar.classList.add('bg-transparent');
+                navTextLinks.forEach(link => {
+                    link.classList.add('text-white/90');
+                    link.classList.remove('text-neutral-600', 'text-orange-600');
+                    link.onmouseenter = () => link.classList.replace('text-white/90', 'text-white');
+                    link.onmouseleave = () => link.classList.replace('text-white', 'text-white/90');
+                });
+                navLogoText.forEach((t, i) => {
+                    if (i === 0) { t.classList.add('text-white'); t.classList.remove('text-neutral-900'); }
+                    else { t.classList.add('text-orange-400'); t.classList.remove('text-orange-600'); }
+                });
+            }
+        }
+        window.addEventListener('scroll', updateNavbar);
+        updateNavbar();
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenuBtn = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMobileMenuBtn.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        mobileNavLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ===== PROJECT FILTER =====
+        const filterBtns = document.querySelectorAll('.project-filter');
+        const completedCards = document.querySelectorAll('.completed-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-neutral-900', 'text-white');
+                    b.classList.add('bg-neutral-100', 'text-neutral-600');
+                });
+                btn.classList.add('bg-neutral-900', 'text-white');
+                btn.classList.remove('bg-neutral-100', 'text-neutral-600');
+
+                const filter = btn.dataset.filter;
+                completedCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                            card.style.transition = 'all 0.4s ease';
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ===== TOAST NOTIFICATIONS =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'lucide:check-circle' : 'lucide:alert-circle';
+            const bg = type === 'success' ? 'bg-green-600' : 'bg-red-600';
+            
+            toast.className = `toast ${bg} text-white px-6 py-4 rounded-xl shadow-xl flex items-center gap-3 min-w-[300px]`;
+            toast.innerHTML = `
+                <span class="iconify text-xl flex-shrink-0" data-icon="${icon}"></span>
+                <span class="text-sm font-medium">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('toast-out');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // ===== CONTACT FORM =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    showToast('Thank you! We\'ll contact you within 24 hours.', 'success');
+                    form.reset();
+                } else {
+                    showToast('Something went wrong. Please try again.', 'error');
+                }
+            }).catch(() => {
+                showToast('Network error. Please check your connection.', 'error');
+            });
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+                whatsappBtn.style.bottom = '5rem';
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+                whatsappBtn.style.bottom = '1.5rem';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== ACTIVE NAV HIGHLIGHT =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navTextLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    if (window.scrollY > 80) {
+                        link.classList.add('text-orange-600');
+                        link.classList.remove('text-neutral-600');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
